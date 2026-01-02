@@ -1,0 +1,26 @@
+# Setting PATH for Python 3.10
+# The original version is saved in .zprofile.pysave
+PATH="/Library/Frameworks/Python.framework/Versions/3.10/bin:${PATH}"
+export PATH
+
+# Compiler book
+export COMPILER_WORK_DIR=/Users/kazuma/dev/compilerbook
+
+# Git
+source ~/.zsh/git-prompt.sh
+fpath=(~/.zsh $fpath)
+zstyle ':completion:*:*:git:*' script ~/.zsh/git-completion.bash
+autoload -Uz compinit && compinit -u
+GIT_PS1_SHOWDIRTYSTATE=true
+setopt PROMPT_SUBST
+PS1='%F{green}%n:%c%f%F{red}$(__git_ps1 "(%s)")%f\$ '
+
+# eza alias
+alias tree='eza --icons -al -T -L 2'
+alias ll='eza --icons -al --group-directories-first'
+
+# zoxide
+eval "$(zoxide init zsh)"
+
+# neovim
+alias vi='nvim'
