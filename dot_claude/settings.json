@@ -1,0 +1,35 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Hero.aiff"
+          },
+          {
+            "type": "command",
+            "command": "dir=$(cat | jq -r '.cwd // \"unknown\"' | xargs basename); terminal-notifier -title 'Claude Code' -subtitle \"$dir\" -message '✅ Task completed' -activate com.mitchellh.ghostty"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Blow.aiff"
+          },
+          {
+            "type": "command",
+            "command": "dir=$(cat | jq -r '.cwd // \"unknown\"' | xargs basename); terminal-notifier -title 'Claude Code' -subtitle \"$dir\" -message '⏳ Waiting for input' -activate com.mitchellh.ghostty"
+          }
+        ]
+      }
+    ]
+  },
+  "model": "opus"
+}
