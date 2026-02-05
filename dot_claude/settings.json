@@ -80,6 +80,10 @@
           {
             "type": "command",
             "command": "dir=$(cat | jq -r '.cwd // \"unknown\"' | xargs basename); terminal-notifier -title 'Claude Code' -subtitle \"$dir\" -message '✅ Task completed' -activate com.mitchellh.ghostty"
+          },
+          {
+            "type": "command",
+            "command": "/Users/kazuma/.claude/scripts/update-tab-status.sh"
           }
         ]
       }
@@ -98,7 +102,54 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/kazuma/.claude/scripts/update-tab-status.sh"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/kazuma/.claude/scripts/update-tab-status.sh"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/kazuma/.claude/scripts/update-tab-status.sh"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/kazuma/.claude/scripts/update-tab-status.sh"
+          }
+        ]
+      }
     ]
   },
-  "model": "opus"
+  "model": "opus",
+  "env": {
+    "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1"
+  }
 }
